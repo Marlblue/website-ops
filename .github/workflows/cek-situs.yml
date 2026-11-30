@@ -1,0 +1,44 @@
+# Cek berkala bahwa tiap situs klien hidup dan masih situs itu, bukan halaman parkir domain
+# atau halaman suspend hosting. Kalau gagal, grup dikabari.
+#
+# Dijalankan dari sini, bukan dari repo situsnya: repo ini publik, jadi menitnya gratis,
+# sedangkan di repo situs yang private cek ini sendirian memakan sekitar 100 dari 2.000
+# menit gratis sebulan (tiap run dibulatkan ke 1 menit walau cuma jalan 10 detik). Jatah
+# itu habis November 2026 dan ikut menghentikan deploy.
+#
+# Satu job per situs, bukan matrix: cek-situs mencari job dengan nama yang sama di run
+# sebelumnya (supaya situs yang putus sesaat tidak langsung dikabari), dan nama job matrix
+# ("situs (kalih)") tidak sama dengan GITHUB_JOB ("situs"). Dengan job biasa tanpa `name:`,
+# keduanya sama.
+#
+# Menambah klien: salin satu job, ganti id, url, penanda, dan label. Lalu hapus
+# workflow cek situs di repo klien itu supaya grup tidak dikabari dua kali.
+name: Cek situs hidup
+
+on:
+  # Tiap 15 menit. Di repo private dulu 30 menit demi kuota; di sini tidak ada kuota yang
+  # perlu dijaga. Jadwal GitHub sering molor saat antrean ramai, jadi ini batas atas
+  # deteksi, bukan janji.
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # cek-situs membaca hasil run sebelumnya sebelum mengabari situs tak terjangkau.
+  actions: read
+
+jobs:
+  kalihcoffee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-situs
+        with:
+          url: https://kalihcoffee.com/
+          penanda: Kalih Signature
+          label: kalihcoffee.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}

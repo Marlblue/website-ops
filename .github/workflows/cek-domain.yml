@@ -1,0 +1,33 @@
+# Pengingat masa berlaku domain tiap situs klien. Domain kalihcoffee.com dipegang atasan
+# dan pernah habis sampai situsnya jadi halaman parkir, jadi mulai 60 hari sebelum habis
+# grup dikabari setiap Senin dengan pesan yang siap diteruskan.
+#
+# Alasan dijalankan dari sini, dan cara menambah klien: lihat cek-situs.yml.
+name: Cek masa berlaku domain
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Senin 08.00 WIB
+  workflow_dispatch:
+    inputs:
+      uji:
+        description: Cetak pesan pengingat tanpa mengirimnya ke grup
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  kalihcoffee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-domain
+        with:
+          domain: kalihcoffee.com
+          uji: ${{ inputs.uji }}
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}

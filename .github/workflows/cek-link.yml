@@ -1,0 +1,29 @@
+# Cek mingguan link internal dan gambar rusak di semua halaman sitemap tiap situs klien.
+# Link ke situs luar tidak diperiksa (lihat README). Kalau ada yang rusak, grup dikabari
+# dengan daftar link dan halaman asalnya.
+#
+# Alasan dijalankan dari sini, dan cara menambah klien: lihat cek-situs.yml.
+name: Cek link rusak
+
+on:
+  # Senin 08.00 WIB, sesudah artikel baru seminggu terakhir terbit.
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kalihcoffee:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-link
+        with:
+          sitemap: https://kalihcoffee.com/sitemap.xml
+          label: kalihcoffee.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
