@@ -28,6 +28,27 @@ action cuma membaca input dari env lalu memanggil `lib/`.
 Dipaku per SHA seperti action lain di ketiga repo. Setelah mengubah repo ini: tes, push,
 lalu naikkan SHA-nya di ketiga repo pemakai.
 
-Repo ini privat. Repo privat lain di akun yang sama bisa memakainya karena Settings > Actions >
-Access diatur ke "Accessible from repositories owned by the user". Kalau pengaturan itu
-berubah, semua workflow pemakai gagal dengan "repository not found".
+Repo ini publik (sejak 15 Oktober 2026), jadi repo mana pun bisa memakai action-nya tanpa
+pengaturan akses. Karena itu juga: jangan menaruh alamat email, nama orang, atau nilai
+rahasia di berkas mana pun di sini. Semuanya ikut terbaca dari riwayat git.
+
+## Pemantauan terpusat
+
+Cek situs hidup, link rusak, dan masa berlaku domain dijalankan dari `.github/workflows/`
+di repo ini, satu job per situs, bukan dari repo situsnya. Repo publik tidak memakai jatah
+menit Actions; di repo situs yang private ketiganya memakan sekitar 110 dari 2.000 menit
+gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut berhenti.
+
+| Workflow | Jadwal | Situs |
+|---|---|---|
+| `cek-situs.yml` | tiap 15 menit | kalihcoffee.com |
+| `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com |
+| `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com |
+
+Situs yang repo-nya publik (sdbi, nawwaf_friends) masih menjalankan cek-nya sendiri: di sana
+gratis juga, jadi tidak mendesak dipindah. Kalau dipindah, hapus workflow di repo asalnya
+bersamaan, supaya grup tidak dikabari dua kali.
+
+Butuh secret `OPS_ALERT_WEBHOOK_URL` di repo ini (Settings > Secrets and variables > Actions),
+nilainya sama dengan di repo situs. Tanpa secret itu pesannya cuma dicetak di log dan tidak
+terkirim, tanpa peringatan apa pun.
