@@ -48,3 +48,32 @@ jobs:
           penanda: Kalih Signature
           label: kalihcoffee.com
           webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
+
+  sekolahdigitalbisnis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-situs
+        with:
+          url: https://sekolahdigitalbisnis.com/
+          penanda: Sekolah Digital Bisnis
+          label: sekolahdigitalbisnis.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
+
+  nawwafresto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-situs
+        with:
+          url: https://nawwafresto.com/
+          # Judul halaman dibandingkan dalam bentuk HTML mentah, jadi "&" ditulis "&amp;".
+          penanda: "Nawwaf &amp; Friends"
+          label: nawwafresto.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}

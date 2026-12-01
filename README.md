@@ -41,9 +41,9 @@ gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut be
 
 | Workflow | Jadwal | Situs |
 |---|---|---|
-| `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com |
-| `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com |
-| `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com |
+| `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
+| `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
+| `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
 
 Jadwal GitHub tidak bisa diandalkan untuk mendeteksi situs mati: saat antrean penuh, run
 terjadwal dibuang. Hari pertama `cek-situs.yml` dengan `*/15` cuma jalan sekali dalam 23
@@ -65,9 +65,12 @@ sebagai lapisan kedua. Klien baru berarti satu monitor baru di dashboard UptimeR
 (PANDI). TLD lain perlu ditambahkan dulu di `SERVER_RDAP` di `lib/cek-domain.mjs`; sampai
 itu dilakukan, job-nya merah dengan pesan yang menyebut caranya.
 
-Situs yang repo-nya publik (sdbi, nawwaf_friends) masih menjalankan cek-nya sendiri: di sana
-gratis juga, jadi tidak mendesak dipindah. Kalau dipindah, hapus workflow di repo asalnya
-bersamaan, supaya grup tidak dikabari dua kali.
+sdbi dan nawwaf_friends ikut dipindah ke sini 1 Desember 2026, supaya klien baru cukup
+ditambah satu job di tiap workflow, bukan tiga berkas yang disalin ke repo-nya. Yang tetap
+tinggal di sdbi cuma pemeriksaan cron cPanel (`cek-cron.yml` di sana), karena butuh secret
+`CRON_SECRET` milik sdbi. arasi masih menjalankan cek-nya sendiri sampai dipindah ke Next.js.
+Memindahkan situs ke sini berarti menghapus workflow yang sama di repo asalnya pada waktu
+yang sama, supaya grup tidak dikabari dua kali.
 
 Butuh secret `OPS_ALERT_WEBHOOK_URL` di repo ini (Settings > Secrets and variables > Actions),
 nilainya sama dengan di repo situs. Tanpa secret itu pesannya cuma dicetak di log dan tidak
