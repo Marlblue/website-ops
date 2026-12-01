@@ -1,8 +1,8 @@
 name: Cek masa berlaku domain
-description: Baca tanggal kedaluwarsa domain .com dari RDAP; kabari grup kalau tinggal sedikit.
+description: Baca tanggal kedaluwarsa domain .com atau .id (termasuk .co.id) dari RDAP; kabari grup kalau tinggal sedikit.
 inputs:
   domain:
-    description: Domain .com yang diperiksa.
+    description: Domain yang diperiksa (.com atau .id, termasuk .co.id).
     required: true
   batas-hari:
     description: Mulai dikabari kalau sisa hari kurang dari atau sama dengan ini.

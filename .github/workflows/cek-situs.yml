@@ -16,11 +16,16 @@
 name: Cek situs hidup
 
 on:
-  # Tiap 15 menit. Di repo private dulu 30 menit demi kuota; di sini tidak ada kuota yang
-  # perlu dijaga. Jadwal GitHub sering molor saat antrean ramai, jadi ini batas atas
-  # deteksi, bukan janji.
+  # Tiap 15 menit, di menit 4, 19, 34, dan 49. Jadwal di menit bulat (:00, :15, :30, :45)
+  # bertabrakan dengan cron sebagian besar repo lain di GitHub, dan saat antrean penuh run
+  # terjadwal dibuang, bukan ditunda: hari pertama dengan "*/15" cuma jalan sekali dalam
+  # 23 jam. Menit ganjil tidak menjamin apa-apa, cuma mengurangi tabrakan.
+  #
+  # Karena itu pemantau utama situs mati adalah UptimeRobot (cek tiap 5 menit, kabar ke
+  # Telegram). Cek ini tetap dipertahankan sebagai lapisan kedua: ia juga menangkap
+  # halaman parkir domain dan suspend hosting yang membalas HTTP 200, lewat judul halaman.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
 
 permissions:

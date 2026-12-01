@@ -1,4 +1,4 @@
-import { ambilRdap, pesanPengingat, tanggalIndonesia } from "../../lib/cek-domain.mjs";
+import { alamatRdap, ambilRdap, pesanPengingat, tanggalIndonesia } from "../../lib/cek-domain.mjs";
 import { kabari } from "../../lib/kabari.mjs";
 
 const { DOMAIN, BATAS_HARI = "60", UJI = "false", WEBHOOK = "", RUN_URL = "" } = process.env;
@@ -12,6 +12,11 @@ async function kirim(teks) {
 
 // exitCode, bukan process.exit(): lihat catatan di actions/cek-situs/main.mjs.
 async function main() {
+  // Salah konfigurasi, bukan gangguan: grup tidak dikabari, cukup job merah dengan alasan jelas.
+  if (!alamatRdap(DOMAIN)) {
+    console.log(`::error::TLD ${DOMAIN} belum dikenal. Tambahkan server RDAP-nya di SERVER_RDAP (lib/cek-domain.mjs) dari https://data.iana.org/rdap/dns.json.`);
+    return 1;
+  }
   const data = await ambilRdap(DOMAIN);
   if (!data) {
     console.log(`::error::RDAP untuk ${DOMAIN} tidak terbaca dalam tiga percobaan.`);

@@ -8,7 +8,7 @@ harus dibuat tiga kali dan tidak bisa dites.
 |---|---|
 | `actions/kabari` | Kirim pesan ke grup tim lewat `OPS_ALERT_WEBHOOK_URL` |
 | `actions/cek-situs` | Pastikan halaman membalas 200 **dan** `<title>`-nya memuat nama situs (menangkap halaman parkir domain dan suspend hosting); kabari grup kalau tidak |
-| `actions/cek-domain` | Baca tanggal kedaluwarsa domain `.com` dari RDAP; kabari grup mulai 60 hari sebelum habis |
+| `actions/cek-domain` | Baca tanggal kedaluwarsa domain `.com` atau `.id` (termasuk `.co.id`) dari RDAP; kabari grup mulai 60 hari sebelum habis |
 | `actions/cek-link` | Buka semua halaman di sitemap, periksa link internal dan gambar (termasuk cdn.sanity.io); kabari grup kalau ada yang 404/5xx. Link ke situs luar tidak diperiksa (media sosial menolak server walau halamannya hidup) |
 
 Logikanya ada di `lib/`, dites di `test/` (`npm test`, Node 20+). Berkas `main.mjs` di tiap
@@ -41,9 +41,21 @@ gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut be
 
 | Workflow | Jadwal | Situs |
 |---|---|---|
-| `cek-situs.yml` | tiap 15 menit | kalihcoffee.com |
+| `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com |
 | `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com |
 | `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com |
+
+Jadwal GitHub tidak bisa diandalkan untuk mendeteksi situs mati: saat antrean penuh, run
+terjadwal dibuang. Hari pertama `cek-situs.yml` dengan `*/15` cuma jalan sekali dalam 23
+jam, dan cek tiap 30 menit di repo situs lain juga cuma beberapa kali sehari. Pemantau
+utama situs mati adalah **UptimeRobot** (akun gratis, cek tiap 5 menit, kabar ke grup
+Telegram), satu monitor keyword per situs, dengan kata kunci yang sama dengan `penanda` di
+sini supaya halaman parkir domain juga tertangkap. Workflow di atas tetap jalan sebagai
+lapisan kedua.
+
+`cek-domain` membaca domain `.com` (Verisign) dan semua turunan `.id`, termasuk `.co.id`
+(PANDI). TLD lain perlu ditambahkan dulu di `SERVER_RDAP` di `lib/cek-domain.mjs`; sampai
+itu dilakukan, job-nya merah dengan pesan yang menyebut caranya.
 
 Situs yang repo-nya publik (sdbi, nawwaf_friends) masih menjalankan cek-nya sendiri: di sana
 gratis juga, jadi tidak mendesak dipindah. Kalau dipindah, hapus workflow di repo asalnya
