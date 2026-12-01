@@ -21,9 +21,10 @@ on:
   # terjadwal dibuang, bukan ditunda: hari pertama dengan "*/15" cuma jalan sekali dalam
   # 23 jam. Menit ganjil tidak menjamin apa-apa, cuma mengurangi tabrakan.
   #
-  # Karena itu pemantau utama situs mati adalah UptimeRobot (cek tiap 5 menit, kabar ke
-  # Telegram). Cek ini tetap dipertahankan sebagai lapisan kedua: ia juga menangkap
-  # halaman parkir domain dan suspend hosting yang membalas HTTP 200, lewat judul halaman.
+  # Karena itu pemantau utama situs mati adalah UptimeRobot (cek tiap 5 menit). Paket
+  # gratisnya cuma mengabari lewat email dan aplikasi HP, bukan Telegram, jadi cek ini
+  # tetap satu-satunya yang mengabari grup. Ia juga menangkap halaman parkir domain dan
+  # suspend hosting yang membalas HTTP 200, lewat judul halaman.
   schedule:
     - cron: "4,19,34,49 * * * *"
   workflow_dispatch:

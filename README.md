@@ -48,10 +48,14 @@ gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut be
 Jadwal GitHub tidak bisa diandalkan untuk mendeteksi situs mati: saat antrean penuh, run
 terjadwal dibuang. Hari pertama `cek-situs.yml` dengan `*/15` cuma jalan sekali dalam 23
 jam, dan cek tiap 30 menit di repo situs lain juga cuma beberapa kali sehari. Pemantau
-utama situs mati adalah **UptimeRobot** (akun gratis, cek tiap 5 menit, kabar ke grup
-Telegram), satu monitor keyword per situs, dengan kata kunci yang sama dengan `penanda` di
-sini supaya halaman parkir domain juga tertangkap. Workflow di atas tetap jalan sebagai
-lapisan kedua.
+utama situs mati adalah **UptimeRobot** (akun gratis, cek tiap 5 menit), satu monitor
+keyword per situs, dengan kata kunci yang sama dengan `penanda` di sini supaya halaman
+parkir domain juga tertangkap. Dipasang manual lewat dashboard 1 Desember 2026 untuk
+kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, dan arasinusa.co.id.
+
+Kabar UptimeRobot cuma lewat email akun dan notifikasi aplikasi HP: integrasi Telegram
+butuh paket berbayar. Jadi yang mengabari **grup** tetap workflow di atas, yang jalan
+sebagai lapisan kedua. Klien baru berarti satu monitor baru di dashboard UptimeRobot juga.
 
 `cek-domain` membaca domain `.com` (Verisign) dan semua turunan `.id`, termasuk `.co.id`
 (PANDI). TLD lain perlu ditambahkan dulu di `SERVER_RDAP` di `lib/cek-domain.mjs`; sampai
