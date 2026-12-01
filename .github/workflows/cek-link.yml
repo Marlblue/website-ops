@@ -27,3 +27,29 @@ jobs:
           sitemap: https://kalihcoffee.com/sitemap.xml
           label: kalihcoffee.com
           webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
+
+  sekolahdigitalbisnis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-link
+        with:
+          sitemap: https://sekolahdigitalbisnis.com/sitemap.xml
+          label: sekolahdigitalbisnis.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
+
+  nawwafresto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-link
+        with:
+          sitemap: https://nawwafresto.com/sitemap.xml
+          label: nawwafresto.com
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}
