@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ambilRdap, bacaRdap, pesanPengingat, tanggalIndonesia } from "../lib/cek-domain.mjs";
+import { alamatRdap, ambilRdap, bacaRdap, pesanPengingat, tanggalIndonesia } from "../lib/cek-domain.mjs";
 
 // Bentuk jawaban RDAP Verisign, dipangkas ke bagian yang dibaca.
 const rdap = (habis) => ({
@@ -50,7 +50,33 @@ describe("pesanPengingat", () => {
   });
 });
 
+describe("alamatRdap", () => {
+  it(".com ke Verisign", () => {
+    assert.equal(alamatRdap("kalihcoffee.com"), "https://rdap.verisign.com/com/v1/domain/kalihcoffee.com");
+  });
+  it(".co.id ke PANDI, bukan Verisign (penyebab cek arasi gagal tiap minggu)", () => {
+    assert.equal(alamatRdap("arasinusa.co.id"), "https://rdap.pandi.id/rdap/domain/arasinusa.co.id");
+  });
+  it("tidak peka huruf besar dan titik di ujung", () => {
+    assert.match(alamatRdap("Contoh.CO.ID."), /^https:\/\/rdap\.pandi\.id\//);
+  });
+  it("null untuk TLD yang belum dikenal", () => {
+    assert.equal(alamatRdap("contoh.net"), null);
+  });
+});
+
 describe("ambilRdap", () => {
+  it("bertanya ke server sesuai TLD", async () => {
+    let url = "";
+    const fetchImpl = async (u) => ((url = u), Response.json(rdap("2027-10-25T23:59:59Z")));
+    await ambilRdap("arasinusa.co.id", { fetchImpl, tidur: async () => {} });
+    assert.equal(url, "https://rdap.pandi.id/rdap/domain/arasinusa.co.id");
+  });
+  it("TLD tak dikenal langsung null tanpa mencoba", async () => {
+    let n = 0;
+    const hasil = await ambilRdap("contoh.net", { fetchImpl: async () => (n++, Response.json({})), tidur: async () => {} });
+    assert.deepEqual([hasil, n], [null, 0]);
+  });
   it("mencoba ulang sampai jawabannya terbaca", async () => {
     let n = 0;
     const fetchImpl = async () => (++n < 3 ? new Response("down", { status: 503 }) : Response.json(rdap("2027-07-23T03:00:00Z")));
