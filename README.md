@@ -1,6 +1,6 @@
 # website-ops
 
-Action GitHub yang dipakai bersama oleh nawwaf_friends, kalih-signature, dan sdbi. Sebelumnya
+Action GitHub yang dipakai bersama oleh nawwaf_friends, kalih-signature, sdbi, dan arasi. Sebelumnya
 logika yang sama disalin ke tiap repo sebagai bash di dalam YAML, jadi setiap perbaikan
 harus dibuat tiga kali dan tidak bisa dites.
 
@@ -41,9 +41,9 @@ gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut be
 
 | Workflow | Jadwal | Situs |
 |---|---|---|
-| `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
-| `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
-| `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com |
+| `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
+| `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
+| `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
 
 Jadwal GitHub tidak bisa diandalkan untuk mendeteksi situs mati: saat antrean penuh, run
 terjadwal dibuang. Hari pertama `cek-situs.yml` dengan `*/15` cuma jalan sekali dalam 23
