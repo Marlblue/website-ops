@@ -1,0 +1,19 @@
+name: Cek berkas kembar
+description: Pastikan berkas yang disalin sama persis ke beberapa repo situs memang masih sama; kabari grup kalau tidak.
+inputs:
+  webhook:
+    description: OPS_ALERT_WEBHOOK_URL
+    required: false
+    default: ""
+  uji:
+    description: Cetak hasil tanpa mengirim ke grup
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/main.mjs"
+      env:
+        WEBHOOK: ${{ inputs.webhook }}
+        UJI: ${{ inputs.uji }}

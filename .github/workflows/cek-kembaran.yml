@@ -1,0 +1,30 @@
+# Berkas yang disalin sama persis ke beberapa repo situs (lihat lib/cek-kembaran.mjs).
+# Seminggu sekali cukup: yang dicari perbaikan yang lupa disalin, bukan kerusakan yang
+# harus ketahuan dalam hitungan menit.
+name: Cek berkas kembar
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Senin 08.00 WIB
+  workflow_dispatch:
+    inputs:
+      uji:
+        description: Cetak hasil tanpa mengirimnya ke grup
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  kembaran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./actions/cek-kembaran
+        with:
+          uji: ${{ inputs.uji }}
+          webhook: ${{ secrets.OPS_ALERT_WEBHOOK_URL }}

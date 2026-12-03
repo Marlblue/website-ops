@@ -9,6 +9,7 @@ harus dibuat tiga kali dan tidak bisa dites.
 | `actions/kabari` | Kirim pesan ke grup tim lewat `OPS_ALERT_WEBHOOK_URL` |
 | `actions/cek-situs` | Pastikan halaman membalas 200 **dan** `<title>`-nya memuat nama situs (menangkap halaman parkir domain dan suspend hosting); kabari grup kalau tidak |
 | `actions/cek-domain` | Baca tanggal kedaluwarsa domain `.com` atau `.id` (termasuk `.co.id`) dari RDAP; kabari grup mulai 60 hari sebelum habis |
+| `actions/cek-kembaran` | Pastikan berkas yang sengaja disalin sama persis ke beberapa repo situs (ditandai "Berkas ini sama persis di ...") memang masih sama; kabari grup kalau ada yang terbelah. Daftarnya di `KELOMPOK`, `lib/cek-kembaran.mjs` |
 | `actions/cek-link` | Buka semua halaman di sitemap, periksa link internal dan gambar (termasuk cdn.sanity.io); kabari grup kalau ada yang 404/5xx. Link ke situs luar tidak diperiksa (media sosial menolak server walau halamannya hidup) |
 
 Logikanya ada di `lib/`, dites di `test/` (`npm test`, Node 20+). Berkas `main.mjs` di tiap
@@ -44,6 +45,7 @@ gratis sebulan, dan jatah itu sempat habis (November 2026) sampai deploy ikut be
 | `cek-situs.yml` | tiap 15 menit (menit 4, 19, 34, 49) | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
 | `cek-link.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
 | `cek-domain.yml` | Senin 08.00 WIB | kalihcoffee.com, sekolahdigitalbisnis.com, nawwafresto.com, arasinusa.co.id |
+| `cek-kembaran.yml` | Senin 08.00 WIB | berkas kembar di sdbi, kalih-signature, nawwaf_friends, arasi |
 
 Jadwal GitHub tidak bisa diandalkan untuk mendeteksi situs mati: saat antrean penuh, run
 terjadwal dibuang. Hari pertama `cek-situs.yml` dengan `*/15` cuma jalan sekali dalam 23
@@ -68,7 +70,8 @@ itu dilakukan, job-nya merah dengan pesan yang menyebut caranya.
 sdbi dan nawwaf_friends ikut dipindah ke sini 1 Desember 2026, supaya klien baru cukup
 ditambah satu job di tiap workflow, bukan tiga berkas yang disalin ke repo-nya. Yang tetap
 tinggal di sdbi cuma pemeriksaan cron cPanel (`cek-cron.yml` di sana), karena butuh secret
-`CRON_SECRET` milik sdbi. arasi masih menjalankan cek-nya sendiri sampai dipindah ke Next.js.
+`CRON_SECRET` milik sdbi. arasi ikut dipindah ke sini 2 Desember 2026, bersamaan dengan
+dihapusnya cek yang sama di repo arasi.
 Memindahkan situs ke sini berarti menghapus workflow yang sama di repo asalnya pada waktu
 yang sama, supaya grup tidak dikabari dua kali.
 
